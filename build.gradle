@@ -71,6 +71,10 @@ repositories {
         name = 'MinecraftForge'
         url = 'https://maven.minecraftforge.net/'
     }
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+    }
 
     /*maven {
         name = "Modrinth"
@@ -84,7 +88,11 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    implementation(fg.deobf("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false })
+    if (building_release == "true") {
+        implementation(fg.deobf("com.github.Tau-ri-Dev:Mod-JSGCore-public:${minecraft_version}-${core_version}"))
+    } else {
+        implementation(fg.deobf("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false })
+    }
 
     //runtimeOnly fg.deobf("maven.modrinth:2MgfuPip:OFBFNuzP")
 }
