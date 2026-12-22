@@ -1,18 +1,18 @@
 package dev.tauri.jsgdecor.datagen;
 
 import dev.tauri.jsgcore.common.registry.helper.RegistryObjectWrapper;
+import dev.tauri.jsgcore.datagen.CoreLanguageProvider;
 import dev.tauri.jsgdecor.JSGDecor;
 import dev.tauri.jsgdecor.common.boat.BoatTypes;
 import dev.tauri.jsgdecor.common.registry.JSGDecorBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.LanguageProvider;
 
 import java.util.Map;
 
 import static dev.tauri.jsgdecor.common.registry.JSGDecorBlocks.*;
 
-public class JSGDecorLanguageProvider extends LanguageProvider {
+public class JSGDecorLanguageProvider extends CoreLanguageProvider {
 
     @Override
     protected void addTranslations() {
@@ -23,6 +23,8 @@ public class JSGDecorLanguageProvider extends LanguageProvider {
         addMapTranslations(GLASS_BLOCKS);
         addMapTranslations(STONE_BASED_DECORATION_BLOCKS);
         addMapTranslations(WOOD_BLOCKS);
+
+        SOLID_GLASS_BLOCKS.forEach((color, glass) -> addBlock(glass));
 
 
         for (BoatTypes boat : BoatTypes.values()) {

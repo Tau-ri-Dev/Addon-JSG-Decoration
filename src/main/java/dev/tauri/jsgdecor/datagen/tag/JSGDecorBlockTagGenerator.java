@@ -184,12 +184,15 @@ public class JSGDecorBlockTagGenerator extends BlockTagsProvider {
             }
         }
 
-        tag(JSGDecorBlockTags.GLASS_BLOCK_ALL).addTags(
+        var allGlassBlocksTag = tag(JSGDecorBlockTags.GLASS_BLOCK_ALL).addTags(
                 JSGDecorBlockTags.GLASS_BLUE,
                 JSGDecorBlockTags.GLASS_LIME,
                 JSGDecorBlockTags.GLASS_RED,
                 JSGDecorBlockTags.GLASS_COLORLESS
         );
+
+        SOLID_GLASS_BLOCKS.forEach((color, glass) -> allGlassBlocksTag.add(glass.get()));
+
         tag(JSGDecorBlockTags.GLASS_PANE_ALL).addTags(
                 JSGDecorBlockTags.GLASS_PANE_BLUE,
                 JSGDecorBlockTags.GLASS_PANE_LIME,

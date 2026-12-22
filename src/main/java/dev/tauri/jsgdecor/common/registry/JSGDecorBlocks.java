@@ -12,15 +12,13 @@ import dev.tauri.jsgdecor.common.block.glass.DecorGlassPaneBlock;
 import dev.tauri.jsgdecor.common.registry.tag.JSGDecorBlockTags;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @SuppressWarnings("unused")
 public class JSGDecorBlocks {
@@ -37,6 +35,7 @@ public class JSGDecorBlocks {
     public static final Map<String, RegistryObjectWrapper<Block>> STONE_BASED_DECORATION_BLOCKS = new LinkedHashMap<>();
     public static final Map<String, RegistryObjectWrapper<Block>> WOOD_BLOCKS = new LinkedHashMap<>();
     public static final Map<WoodBlock.Shape, List<RegistryObjectWrapper<Block>>> WOOD_BY_SHAPE = new LinkedHashMap<>();
+    public static final Map<DyeColor, RegistryObjectWrapper<? extends Block>> SOLID_GLASS_BLOCKS = new LinkedHashMap<>();
 
     static {
         registerBlockWithOverlay();
@@ -44,6 +43,7 @@ public class JSGDecorBlocks {
         registerGlassBlocks();
         registerStoneBasedDecorationBlocks();
         registerWoodBlocks();
+        registerSolidGlassBlocks();
     }
 
     private static void registerBlockWithOverlay() {
@@ -202,6 +202,13 @@ public class JSGDecorBlocks {
                 }
             }
         }
+    }
+
+    private static void registerSolidGlassBlocks() {
+        Arrays.stream(DyeColor.values()).forEach(color -> {
+            var glass = JSGDecor.REGISTRY_HELPER.block().register(color + "_solid_stained_glass", () -> new DecorGlassBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS), bs -> bs.is(JSGDecorBlockTags.GLASS_BLOCK_ALL)));
+            SOLID_GLASS_BLOCKS.put(color, glass);
+        });
     }
 
     private static BlockRegistryHelperGeneric.GenericBlockBuilder createBuildingBlockBuilder(String name, BlockBehaviour.Properties properties) {

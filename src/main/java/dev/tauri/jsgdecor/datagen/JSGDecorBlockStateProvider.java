@@ -3,6 +3,7 @@ package dev.tauri.jsgdecor.datagen;
 import com.google.gson.JsonObject;
 import dev.tauri.jsgcore.JSGCore;
 import dev.tauri.jsgcore.client.model.JSGOBJModelLoaderBuilder;
+import dev.tauri.jsgcore.datagen.CoreBlockStateProvider;
 import dev.tauri.jsgcore.mapping.JSGMapping;
 import dev.tauri.jsgdecor.JSGDecor;
 import dev.tauri.jsgdecor.common.block.*;
@@ -12,7 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jspecify.annotations.NonNull;
 
@@ -20,7 +20,7 @@ import java.util.Objects;
 
 import static dev.tauri.jsgdecor.common.registry.JSGDecorBlocks.*;
 
-public class JSGDecorBlockStateProvider extends BlockStateProvider {
+public class JSGDecorBlockStateProvider extends CoreBlockStateProvider {
     protected static final Registry<Block> BLOCKS_REGISTRY = BuiltInRegistries.BLOCK;
 
     public JSGDecorBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
@@ -159,6 +159,14 @@ public class JSGDecorBlockStateProvider extends BlockStateProvider {
                 }
             }
         }
+
+        // SOLID GLASS
+        SOLID_GLASS_BLOCKS.forEach((color, glass) -> {
+            var glassTexture = JSGMapping.rl(JSGDecor.MOD_ID, "block/glass/solid/" + color + "_stained_glass");
+            var cubeModel = models().cubeAll(glass.getId().getPath(), glassTexture).renderType("translucent");
+            simpleBlock(glass.get(), cubeModel);
+            generateInventoryItem(glass.getId().getPath());
+        });
     }
 
     private void generateStoneBasedDecorationStates() {
