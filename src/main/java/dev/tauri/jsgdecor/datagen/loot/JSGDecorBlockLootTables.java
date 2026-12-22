@@ -2,12 +2,10 @@ package dev.tauri.jsgdecor.datagen.loot;
 
 import dev.tauri.jsgcore.common.definition.material.MaterialType;
 import dev.tauri.jsgcore.common.registry.helper.RegistryObjectWrapper;
+import dev.tauri.jsgcore.datagen.loot.CoreBlockLootTables;
 import dev.tauri.jsgdecor.JSGDecor;
 import dev.tauri.jsgdecor.common.block.StoneBasedDecorationBlock;
 import dev.tauri.jsgdecor.common.block.WoodBlock;
-import dev.tauri.jsgdecor.common.registry.JSGDecorBlocks;
-import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -17,14 +15,13 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static dev.tauri.jsgdecor.common.registry.JSGDecorBlocks.*;
 
-public class JSGDecorBlockLootTables extends BlockLootSubProvider {
+public class JSGDecorBlockLootTables extends CoreBlockLootTables {
 
     public JSGDecorBlockLootTables() {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+        super();
     }
 
     @Override
@@ -35,7 +32,8 @@ public class JSGDecorBlockLootTables extends BlockLootSubProvider {
         generateStoneBasedLoot();
         generateWoodLoot();
 
-        JSGDecorBlocks.BRAZIERS.values().forEach(registryObject -> this.dropSelf(registryObject.get()));
+        BRAZIERS.values().forEach(registryObject -> dropSelf(registryObject.get()));
+        SOLID_GLASS_BLOCKS.values().forEach(registryObject -> dropSelf(registryObject.get()));
 
         for (var block : GLASS_BLOCKS.values()) {
             Block dropBlock = block.get();
