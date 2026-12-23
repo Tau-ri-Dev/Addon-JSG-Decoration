@@ -266,12 +266,12 @@ public class JSGDecorBlockStateProvider extends CoreBlockStateProvider {
             var onModel = models()
                     .withExistingParent(light.getId().getPath() + "_on", JSGMapping.rl(JSGDecor.MOD_ID, "block/templates/aviation_light"))
                     .texture("sides", onTexture)
-                    .texture("particles", onTexture)
+                    .texture("particle", onTexture)
                     .renderType("translucent");
             var offModel = models()
                     .withExistingParent(light.getId().getPath() + "_off", JSGMapping.rl(JSGDecor.MOD_ID, "block/templates/aviation_light"))
                     .texture("sides", offTexture)
-                    .texture("particles", offTexture)
+                    .texture("particle", offTexture)
                     .renderType("translucent");
 
             getVariantBuilder(light.get())
