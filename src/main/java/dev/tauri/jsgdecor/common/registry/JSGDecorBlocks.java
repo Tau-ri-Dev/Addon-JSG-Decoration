@@ -36,6 +36,7 @@ public class JSGDecorBlocks {
     public static final Map<String, RegistryObjectWrapper<Block>> WOOD_BLOCKS = new LinkedHashMap<>();
     public static final Map<WoodBlock.Shape, List<RegistryObjectWrapper<Block>>> WOOD_BY_SHAPE = new LinkedHashMap<>();
     public static final Map<DyeColor, RegistryObjectWrapper<? extends Block>> SOLID_GLASS_BLOCKS = new LinkedHashMap<>();
+    public static final Map<DyeColor, RegistryObjectWrapper<? extends Block>> AVIATION_LIGHTS = new LinkedHashMap<>();
 
     static {
         registerBlockWithOverlay();
@@ -44,6 +45,7 @@ public class JSGDecorBlocks {
         registerStoneBasedDecorationBlocks();
         registerWoodBlocks();
         registerSolidGlassBlocks();
+        registerLights();
     }
 
     private static void registerBlockWithOverlay() {
@@ -209,6 +211,10 @@ public class JSGDecorBlocks {
             var glass = JSGDecor.REGISTRY_HELPER.block().register(color + "_solid_stained_glass", () -> new DecorGlassBlock(color, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS), bs -> bs.is(JSGDecorBlockTags.GLASS_BLOCK_ALL)));
             SOLID_GLASS_BLOCKS.put(color, glass);
         });
+    }
+
+    private static void registerLights() {
+        Arrays.stream(DyeColor.values()).forEach(color -> AVIATION_LIGHTS.put(color, JSGDecor.REGISTRY_HELPER.block().register(color + "_aviation_obstruction_light", () -> new AviationLightBlock(color))));
     }
 
     private static BlockRegistryHelperGeneric.GenericBlockBuilder createBuildingBlockBuilder(String name, BlockBehaviour.Properties properties) {

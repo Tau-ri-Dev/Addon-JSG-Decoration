@@ -6,6 +6,7 @@ import dev.tauri.jsgcore.mapping.JSGMapping;
 import dev.tauri.jsgdecor.JSGDecor;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,6 +24,10 @@ public class JSGDecorTabs {
             .withIcon(() -> STONE_BASED_DECORATION_BLOCKS.get("trinium_carved_pillar_block"))
             .build());
 
+    public static final RegistryObjectWrapper<CreativeModeTab> JSGD_FUNCTIONAL_TAB = JSGDecor.REGISTRY_HELPER.tab().register("functional_blocks", TabBuilder.create(JSGMapping.rl(MOD_ID, "functional_blocks"))
+            .withIcon(() -> AVIATION_LIGHTS.get(DyeColor.WHITE))
+            .build());
+
     public static void init() {
     }
 
@@ -38,6 +43,7 @@ public class JSGDecorTabs {
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             for (var brazier : JSGDecorBlocks.BRAZIERS.values()) event.accept(brazier.get());
+            AVIATION_LIGHTS.forEach((color, light) -> event.accept(light.get()));
         }
 
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
