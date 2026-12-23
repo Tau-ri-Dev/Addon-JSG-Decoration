@@ -11,6 +11,7 @@ import dev.tauri.jsgdecor.common.block.GlassBlock;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.IForgeRegistry;
@@ -34,6 +35,7 @@ public class JSGDecorBlockStateProvider extends CoreBlockStateProvider {
         generateGlassBlockStates();
         generateStoneBasedDecorationStates();
         generateWoodBlockStates();
+        generateLightsBlockStates();
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -255,6 +257,28 @@ public class JSGDecorBlockStateProvider extends CoreBlockStateProvider {
                 }
             }
         }
+    }
+
+    private void generateLightsBlockStates() {
+        AVIATION_LIGHTS.forEach((color, light) -> {
+            var onTexture = JSGMapping.rl(JSGDecor.MOD_ID, "block/light/on/" + color + "_aviation_light");
+            var offTexture = JSGMapping.rl(JSGDecor.MOD_ID, "block/light/off/" + color + "_aviation_light");
+            var onModel = models()
+                    .withExistingParent(light.getId().getPath() + "_on", JSGMapping.rl(JSGDecor.MOD_ID, "block/templates/aviation_light"))
+                    .texture("sides", onTexture)
+                    .texture("particles", onTexture)
+                    .renderType("translucent");
+            var offModel = models()
+                    .withExistingParent(light.getId().getPath() + "_off", JSGMapping.rl(JSGDecor.MOD_ID, "block/templates/aviation_light"))
+                    .texture("sides", offTexture)
+                    .texture("particles", offTexture)
+                    .renderType("translucent");
+
+            getVariantBuilder(light.get())
+                    .partialState().with(AviationLightBlock.LIT, false).addModels(new ConfiguredModel(offModel))
+                    .partialState().with(AviationLightBlock.LIT, true).addModels(new ConfiguredModel(onModel));
+            itemModels().withExistingParent(light.getId().getPath(), JSGMapping.rl(JSGDecor.MOD_ID, "block/" + light.getId().getPath() + "_off"));
+        });
     }
 
     private void generateBlockSlabStairs(Block block, SlabBlock slabBlock, StairBlock stairsBlock, ResourceLocation sideTextureLoc, ResourceLocation topTextureLoc, boolean isPillar, boolean isCutout) {

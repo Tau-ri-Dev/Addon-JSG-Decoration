@@ -34,6 +34,7 @@ public class JSGDecorBlockLootTables extends CoreBlockLootTables {
 
         BRAZIERS.values().forEach(registryObject -> dropSelf(registryObject.get()));
         SOLID_GLASS_BLOCKS.values().forEach(registryObject -> dropSelf(registryObject.get()));
+        AVIATION_LIGHTS.values().forEach(registryObject -> dropSelf(registryObject.get()));
 
         for (var block : GLASS_BLOCKS.values()) {
             Block dropBlock = block.get();

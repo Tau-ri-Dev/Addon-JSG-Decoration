@@ -17,6 +17,7 @@ public class JSGDecorLanguageProvider extends CoreLanguageProvider {
     @Override
     protected void addTranslations() {
         add("itemGroup.jsg_decor.building_blocks", "JSG Decor: Building Blocks");
+        add("itemGroup.jsg_decor.functional_blocks", "JSG Decor: Functional Blocks");
 
         addMapTranslations(OVERLAY_BLOCKS);
         addMapTranslations(COMMON_BLOCKS);
@@ -25,6 +26,7 @@ public class JSGDecorLanguageProvider extends CoreLanguageProvider {
         addMapTranslations(WOOD_BLOCKS);
 
         SOLID_GLASS_BLOCKS.forEach((color, glass) -> addBlock(glass));
+        AVIATION_LIGHTS.forEach((color, light) -> addBlock(light));
 
 
         for (BoatTypes boat : BoatTypes.values()) {
